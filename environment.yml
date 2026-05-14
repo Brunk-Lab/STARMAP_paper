@@ -1,0 +1,58 @@
+name: starmap
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+
+  - numpy=1.26.4
+  - pandas=2.1.4
+  - scipy=1.16.1
+  - scikit-learn=1.7.1
+  - matplotlib
+  - seaborn=0.13.2
+  - plotly
+  - joblib
+  - networkx
+  - requests=2.32.5
+  - pyarrow=21.0.0
+  - openpyxl=3.0.10
+  - tqdm=4.67.1
+  - h5py
+  - statsmodels=0.14.5
+  - xgboost=3.0.4
+
+  # structural biology / bioinformatics
+  - biopython=1.85
+  - scanpy=1.11.4
+  - anndata=0.12.1
+  - gseapy=1.1.10
+  - umap-learn=0.5.9.post2
+  - shap=0.49.1
+  - lifelines=0.30.3
+
+  # spatial statistics / geospatial
+  - geopandas=1.1.1
+  - shapely=2.1.1
+  - libpysal=4.13.0
+  - esda=2.7.1
+  - pyproj=3.7.1
+  - rtree
+
+  # ML / deep learning
+  - pytorch=2.10.0
+  - pip:
+      - skorch==1.3.1
+
+      # utilities not always available through conda
+      - kneed==0.8.5
+      - pyvis==0.3.2
+      - statannotations==0.7.2
+      - statannot==0.2.3
+      - gprofiler-official==1.0.0
+      - omnipath==1.0.12
+      - pypath-omnipath==0.16.20
+      - netZooPy==0.10.9
+      - py3Dmol==2.5.2
