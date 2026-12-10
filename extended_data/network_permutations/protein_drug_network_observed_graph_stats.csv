@@ -1,3 +1,2 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:4b6538f768756e2ea30b7927ef779536362c755494ed15972418fdb175219f6c
-size 272
+n_nodes,n_edges,density,lcc_frac,weighted_degree_mean,weighted_degree_gini,weighted_degree_cv,weighted_clustering,modularity,n_communities
+1798,44614,0.027616166605694943,1.0,20094234.51183602,0.6302075563827179,3.9842640664707822,0.2532074102131451,0.07119943907906734,4

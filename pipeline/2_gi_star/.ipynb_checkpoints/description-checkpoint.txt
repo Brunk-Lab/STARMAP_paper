@@ -1,0 +1,129 @@
+STARMAP Gi* (Getis-Ord) TRN Mapping Pipeline
+Input and Output Specification
+
+The pipeline maps cell-line ssGSEA scores onto mutated residues in protein
+structural flatmaps. It computes spatial scores for each protein-TRN pair,
+then adjusts them for protein size and mutation density.
+
+1. GI* SCORING
+
+Command-line examples
+
+Freeze the gene list from the NMF outputs:
+python starmap_gistar_pipeline.py score --config paths.yaml --params gistar.yaml --write-gene-list
+
+Score one gene from the frozen list:
+python starmap_gistar_pipeline.py score --config paths.yaml --params gistar.yaml --gene TP53
+
+Score one chunk of genes for a full pipeline run:
+python starmap_gistar_pipeline.py score --config paths.yaml --params gistar.yaml --task-index 0 --chunk-size 100
+
+Run one task per chunk for a full dataset. Use chunk mode for runs that feed
+into LOWESS fitting and normalization because both stages read the scoring
+chunk status files. Set output.emit_legacy_scores_csv to true in gistar.yaml
+to write the cluster score CSVs those stages require.
+
+Required inputs
+
+- NMF structural flatmaps:
+  <gistar_nmf_dir>/<FIRST_LETTER>/<GENE>_nmfinfo_final.csv
+  Required columns: res, x_axis, y_axis, clust.
+- Mutation-to-cell-line mapping:
+  CSV configured by gistar_ccle_csv.
+  Required columns: gene, position, Tumor_Sample_Barcode.
+- Prepared ssGSEA readout matrix:
+  <gistar_out_dir>/readout_matrix.parquet
+  One row per cell line, indexed by normalized cell-line ID, and one numeric
+  column per TRN.
+- Readout exclusions:
+  <gistar_out_dir>/readout_excluded.parquet
+  Companion file from readout preparation.
+
+The individual *_GSEA.csv files are upstream inputs to readout preparation.
+The scoring stage reads the prepared Parquet matrix.
+
+Processing
+
+For each protein-TRN pair, the script joins mutation records to cell-line
+ssGSEA scores and maps the retained records to residues in the structural
+flatmap. It skips zero and missing ssGSEA values and positions absent from
+the flatmap. When several records map to the same residue, it puts their
+scores in separate observation columns and fills unoccupied entries with
+zeros.
+
+The script builds a Queen contiguity neighborhood graph from the flatmap
+coordinates and computes local Getis-Ord Gi* Z-scores for each observation
+column when statistic.star is true. It sums the Z-scores across columns to
+obtain residue-level gi_sum. For each structural cluster, it computes the
+mean gi_sum and counts residues with positive gi_sum.
+
+Outputs
+
+Frozen gene list:
+  <gistar_out_dir>/gene_list.tsv
+
+Residue table:
+  <gistar_out_dir>/<SCORING_LABEL>/residue/<FIRST_LETTER>/<GENE>.parquet
+
+  One row per gene, TRN, and residue.
+  Columns: gene, trn, res, clust, gi_sum, n_obs, n_cols.
+  n_obs counts retained mutation records at that residue.
+  n_cols counts observation columns for the protein-TRN pair.
+
+Cluster score table:
+  <gistar_out_dir>/<SCORING_LABEL>/scores/<FIRST_LETTER>/<GENE>_scores_all_trns.csv
+
+  One row per gene and TRN. Written when output.emit_legacy_scores_csv is
+  enabled.
+
+  scores        List of mean gi_sum values per cluster
+  counts        List of counts of residues with gi_sum > 0 per cluster
+  gene          Gene name
+  trn           TRN name
+  pathway_file  Corresponding <TRN>_GSEA.csv filename
+
+2. LOWESS PROTEIN-SIZE ADJUSTMENT
+
+python starmap_gistar_pipeline.py fit --config fit.yaml --fit
+
+The fit stage reads the scoring label, its chunk status files and cluster
+score CSVs, the frozen gene list, and the NMF flatmaps. For each protein, it
+takes the maximum finite cluster score across all TRNs and uses LOWESS to
+fit that maximum as a function of log protein length.
+
+The stage writes protein_size_adjustments.csv and lowess_size_curve.csv
+under <fit_out_dir>/. The per-protein table includes protein_length, the
+observed max_gi, the fitted expected_gi, and size_adjusted_max_gi.
+
+3. MUTATION-DENSITY NORMALIZATION
+
+python starmap_gistar_pipeline.py normalize --config paths.yaml --source-label star_true --out-label star_true_normalized --prepare
+python starmap_gistar_pipeline.py normalize --config paths.yaml --source-label star_true --out-label star_true_normalized --task-index 0
+python starmap_gistar_pipeline.py normalize --config paths.yaml --source-label star_true --out-label star_true_normalized --collect
+
+Run --task-index for every prepared task before --collect. This stage reads
+the raw residue and cluster scores, protein_size_adjustments.csv, and a
+mutation-count CSV with gene and unique_protein_changes.
+
+For each protein, the same multiplier applies to its residue and cluster
+scores:
+
+  mutation_density = unique_protein_changes / protein_length
+  normalized_score = raw_score * (mutation_density / expected_gi)
+
+Outputs under <gistar_norm_out_dir>/<OUT_LABEL>/ mirror the raw residue/
+and scores/ paths. They retain the raw columns and add:
+
+- gi_sum_mutation_density_normalized to the residue table.
+- scores_mutation_density_normalized to the cluster table.
+- mutation_density_score_max to the cluster table. This is the maximum
+  finite normalized cluster score for each protein-TRN pair.
+
+INTERPRETATION
+
+Higher cluster scores indicate a stronger local ssGSEA-weighted signal
+relative to the protein's overall spatial pattern. The raw score reflects
+the ssGSEA values of the cell lines carrying the mutations and the recurrence
+and spatial distribution of the mutation records. These outputs support
+structural TRN mapping, visualization, enrichment, and downstream drug
+association analyses.

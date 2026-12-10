@@ -1,3 +1,4 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:3db8f8e8f7ef4979df9b46a07a9523d2bf83dc615b6011e0f5cdafc07d522b44
-size 181
+null_type,composite_mean_z,n_metrics
+A_global_pathway_permute,0.1752241703257246,5
+B_degree_preserving_rewire,80.10608154785699,5
+C_within_protein_score_shuffle,14.640273818487351,5

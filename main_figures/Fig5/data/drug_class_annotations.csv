@@ -1,0 +1,117 @@
+drug,region,drug_class,annotation_status
+1s_3r-rsl-3,Shared,Cell death and redox modulators,Assigned
+am-580,Shared,Receptor ligands,Assigned
+avrainvillamide,Shared,,Unresolved
+azd4547,Shared,Kinase inhibitors,Assigned
+b02,Shared,DNA damage and replication agents,Assigned
+bms-536924,Shared,Kinase inhibitors,Assigned
+brd-k55473186,Shared,,Unresolved
+brd-k66532283,Shared,,Unresolved
+brd-k94991378,Shared,,Unresolved
+brd-m00053801,Shared,,Unresolved
+camptothecin,Shared,DNA damage and replication agents,Assigned
+chlorambucil,Shared,DNA damage and replication agents,Assigned
+col-3,Shared,,Unresolved
+compound_1541a,Shared,,Unresolved
+compound_1b,Shared,,Unresolved
+cyt387,Shared,Kinase inhibitors,Assigned
+gant-61,Shared,Other characterized mechanisms,Assigned
+gemcitabine,Shared,DNA damage and replication agents,Assigned
+gsk2636771,Shared,Kinase inhibitors,Assigned
+hbx-41108,Shared,Other characterized mechanisms,Assigned
+hc-067047,Shared,Receptor ligands,Assigned
+ibrutinib,Shared,Kinase inhibitors,Assigned
+jw-74,Shared,Other characterized mechanisms,Assigned
+ki-8751,Shared,Kinase inhibitors,Assigned
+kpt-185,Shared,,Unresolved
+lenvatinib,Shared,Kinase inhibitors,Assigned
+methylstat,Shared,Chromatin and epigenetic modulators,Assigned
+mira-1,Shared,,Unresolved
+ml031,Shared,,Unresolved
+ml210,Shared,Cell death and redox modulators,Assigned
+ml334_diastereomer,Shared,,Unresolved
+navitoclax_piperlongumine,Shared,,Combination excluded
+necrosulfonamide,Shared,Cell death and redox modulators,Assigned
+npc-26,Shared,,Unresolved
+nvp-bez235,Shared,Kinase inhibitors,Assigned
+nvp-tae684,Shared,Kinase inhibitors,Assigned
+osi-930,Shared,Kinase inhibitors,Assigned
+palmostatin_b,Shared,,Unresolved
+r406,Shared,Kinase inhibitors,Assigned
+raf265,Shared,Kinase inhibitors,Assigned
+salermide,Shared,Chromatin and epigenetic modulators,Assigned
+salermide_plx-4032,Shared,,Combination excluded
+sb-525334,Shared,Kinase inhibitors,Assigned
+sotrastaurin,Shared,Kinase inhibitors,Assigned
+tamoxifen,Shared,Receptor ligands,Assigned
+tretinoin,Shared,Receptor ligands,Assigned
+unc0638,Shared,Chromatin and epigenetic modulators,Assigned
+wz8040,Shared,Kinase inhibitors,Assigned
+yl54,Shared,,Unresolved
+a-804598,Specific only,Receptor ligands,Assigned
+alpelisib,Specific only,Kinase inhibitors,Assigned
+at-406,Specific only,Cell death and redox modulators,Assigned
+azd1480,Specific only,Kinase inhibitors,Assigned
+bec,Specific only,,Unresolved
+belinostat,Specific only,Chromatin and epigenetic modulators,Assigned
+brd-a86708339,Specific only,,Unresolved
+brd-a94377914,Specific only,,Unresolved
+brd-k13185470,Specific only,,Unresolved
+brd-k16130065,Specific only,,Unresolved
+brd-k27188169,Specific only,,Unresolved
+brd-k27188169_navitoclax,Specific only,,Combination excluded
+brd-k27224038,Specific only,,Unresolved
+brd-k34099515,Specific only,,Unresolved
+brd-k34485477,Specific only,,Unresolved
+brd-k42260513,Specific only,,Unresolved
+brd-k48334597,Specific only,,Unresolved
+brd-k51831558,Specific only,,Unresolved
+brd-k78574327,Specific only,,Unresolved
+brd-k90370028,Specific only,,Unresolved
+brd-k99006945,Specific only,,Unresolved
+brd-k99584050,Specific only,,Unresolved
+cbb-1007,Specific only,,Unresolved
+cil55,Specific only,,Unresolved
+cil55a,Specific only,,Unresolved
+cil56,Specific only,,Unresolved
+cyclophosphamide,Specific only,DNA damage and replication agents,Assigned
+dabrafenib,Specific only,Kinase inhibitors,Assigned
+darinaparsin,Specific only,,Unresolved
+dinaciclib,Specific only,Kinase inhibitors,Assigned
+docetaxel,Specific only,Cytoskeleton and trafficking agents,Assigned
+elcpk,Specific only,,Unresolved
+fgin-1-27,Specific only,,Unresolved
+gsk1059615,Specific only,Kinase inhibitors,Assigned
+homoharringtonine,Specific only,Other characterized mechanisms,Assigned
+ifosfamide,Specific only,DNA damage and replication agents,Assigned
+isonicotinohydroxamic_acid,Specific only,,Unresolved
+istradefylline,Specific only,Receptor ligands,Assigned
+kh-cb19,Specific only,Kinase inhibitors,Assigned
+lrrk2-in-1,Specific only,Kinase inhibitors,Assigned
+ly2157299,Specific only,Kinase inhibitors,Assigned
+marinopyrrole_a,Specific only,Cell death and redox modulators,Assigned
+mi-2,Specific only,Other characterized mechanisms,Assigned
+mln2480,Specific only,Kinase inhibitors,Assigned
+o6-benzylguanine,Specific only,DNA damage and replication agents,Assigned
+pd-153035,Specific only,Kinase inhibitors,Assigned
+pf-03758309,Specific only,Kinase inhibitors,Assigned
+pf-4800567,Specific only,Kinase inhibitors,Assigned
+pitstop2,Specific only,Cytoskeleton and trafficking agents,Assigned
+prima-1-met,Specific only,,Unresolved
+r-428,Specific only,Kinase inhibitors,Assigned
+rg4733,Specific only,,Unresolved
+sitagliptin,Specific only,Other characterized mechanisms,Assigned
+skepinone-l,Specific only,Kinase inhibitors,Assigned
+staurosporine,Specific only,Kinase inhibitors,Assigned
+sz4ta2,Specific only,,Unresolved
+thalidomide,Specific only,Other characterized mechanisms,Assigned
+tigecycline,Specific only,Other characterized mechanisms,Assigned
+tipifarnib,Specific only,Other characterized mechanisms,Assigned
+tivantinib,Specific only,,Unresolved
+trametinib,Specific only,Kinase inhibitors,Assigned
+tubastatin-a,Specific only,Chromatin and epigenetic modulators,Assigned
+venetoclax,Specific only,Cell death and redox modulators,Assigned
+wz-4002,Specific only,Kinase inhibitors,Assigned
+etp-46464,Pleiotropic only,Kinase inhibitors,Assigned
+tacedinaline,Pleiotropic only,Chromatin and epigenetic modulators,Assigned
+vaf-347,Pleiotropic only,,Unresolved

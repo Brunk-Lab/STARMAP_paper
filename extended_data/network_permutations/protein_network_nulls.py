@@ -154,7 +154,7 @@ def empirical_summary(obs, x):
     x = np.asarray(x, dtype=float)
     x = x[np.isfinite(x)]
     if len(x) == 0 or not np.isfinite(obs):
-        return np.nan, np.nan, np.nan, np.nan
+        return np.nan, np.nan, np.nan, np.nan, np.nan
     z = (obs - np.mean(x)) / (np.std(x, ddof=1) + 1e-12)
     p_high = (np.sum(x >= obs) + 1) / (len(x) + 1)
     p_low = (np.sum(x <= obs) + 1) / (len(x) + 1)
@@ -171,7 +171,7 @@ def main():
     if missing:
         raise ValueError(f"Missing columns: {missing}")
 
-    df = df.dropna(subset=["protein", "pathway", "score"]).copy()
+    df = df.dropna(subset=["protein", "pathway", "score"]).reset_index(drop=True)
     df["score"] = df["score"].astype(float)
 
     print(f"Rows: {len(df):,}")

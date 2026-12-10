@@ -1,5 +1,12 @@
-*.parquet filter=lfs diff=lfs merge=lfs -text
-*.csv filter=lfs diff=lfs merge=lfs -text
-*.mtx filter=lfs diff=lfs merge=lfs -text
-*.gz filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig3/data/top_protein_trn_score_matrix.csv filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig2/data/top_protein_trn_score_matrix.csv filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig4/data/all_protein_drug_combos_clusterid.csv filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig6/Panel_G_H/string_analysis/all_scores.csv filter=lfs diff=lfs merge=lfs -text
 main_figures/Fig6/Panel_G_H/string_analysis/9606.protein.links.detailed.v12.0.txt.gz filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig6/Panel_G_H/string_analysis/all_proteins_max_score_matrix_cleaned.csv filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig5/Panel_A_E/data/protein_trn_scores.csv filter=lfs diff=lfs merge=lfs -text
+main_figures/Fig5/data/top_protein_trn_score_matrix.csv filter=lfs diff=lfs merge=lfs -text
+extended_data/tissue_types/CCLE_mutations.csv filter=lfs diff=lfs merge=lfs -text
+extended_data/pleiotropic_v_specific/OmicsSomaticMutations.csv filter=lfs diff=lfs merge=lfs -text
+extended_data/nmf_distortion/3Dcoord_allgenes.csv filter=lfs diff=lfs merge=lfs -text
+extended_data/nmf_distortion/3D_disorder_conf_allgenes.csv filter=lfs diff=lfs merge=lfs -text
